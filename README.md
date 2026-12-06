@@ -44,24 +44,24 @@ images of what the player's screen showed, `ui_lint`, `ui_lint_recent`, `ui_lint
 
 ```sh
 export TYPETORCH_BACKEND_URL=https://backend.example.com   # no trailing slash
-export TYPETORCH_MCP_TOKEN=ttk_...                          # a key in the viewer group (read-only)
+export TYPETORCH_MCP_TOKEN=ttk_...                          # an API key with the viewer role (read-only)
 ```
 
-The MCP token is a backend key in a read group, never the admin token (`TYPETORCH_ADMIN_TOKEN`). Make one from the game
-folder (a newer CLI; on CLI 0.19 use `keys create --name claude-mcp --role analyst`):
+The MCP token is an API key with the `viewer` role, never the admin token (`TYPETORCH_ADMIN_TOKEN`). Make one from the
+game folder:
 
 ```sh
-bun run typetorch apikeys create --name claude-mcp --group viewer --expires 90d
+bun run typetorch apikeys create claude-mcp --role viewer
 ```
 
-| Group | Gives the agent |
+| Role | Gives the agent |
 |---|---|
 | `viewer` | every MCP tool: the explorer's data, the queries and SQL, read-only |
-| `analyst` | the same, plus turning a pid into a Roblox UserId (`/v1/identity/resolve`) |
+| `analyst` | the same, plus turning a pid into a Roblox UserId (`/v1/identity/resolve`); make it with `--role analyst` if the agent should map player ids |
 
 The key is shown once: put it straight into your shell's secret store or environment, never in a file in the repo or
-in chat. Revoke it with `typetorch apikeys revoke <id>` (or on the backend's Settings page, Access, Keys). Groups and
-permissions: [Keys, groups and members](https://github.com/typetorch/docs/blob/main/guides/backend-operations.md#keys-groups-and-members).
+in chat. Revoke it with `typetorch apikeys revoke <id>` (or on the backend's Settings page, Access, Keys). Roles and
+permissions: [Keys, roles and users](https://github.com/typetorch/docs/blob/main/guides/backend-operations.md#keys-roles-and-users).
 
 Without them the server points at `http://127.0.0.1:8787` (`bun run local` in the backend) and shows as failed when
 nothing runs there; the migrate skill doesn't need it. Ask "check the UI on phones" or "check the deploy", or run

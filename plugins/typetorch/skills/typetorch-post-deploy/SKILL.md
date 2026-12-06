@@ -7,7 +7,7 @@ description: The check after a TypeTorch deploy, from the game's backend: new UI
 
 Uses the backend's MCP tools (server `typetorch-backend`, set up as in the typetorch-ui-check skill:
 `TYPETORCH_BACKEND_URL` and `TYPETORCH_MCP_TOKEN`). Every tool only reads, with the key's permissions (a key in
-the viewer group; never the admin token).
+the viewer role; never the admin token).
 
 ## Steps
 

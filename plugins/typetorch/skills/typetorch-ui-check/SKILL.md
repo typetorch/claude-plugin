@@ -13,10 +13,9 @@ the on-screen UI), and lints it. Use its MCP tools (server `typetorch-backend`);
 The plugin's MCP server reads two environment variables when Claude Code starts:
 
 - `TYPETORCH_BACKEND_URL`: the backend's address, e.g. `https://backend.example.com` (no trailing slash).
-- `TYPETORCH_MCP_TOKEN`: a backend key in a read group: the **viewer** group (or **analyst**, which can also turn a
-  pid into a UserId). The user makes it from the game folder with
-  `bun run typetorch apikeys create --name claude-mcp --group viewer` (a newer CLI; CLI 0.19:
-  `keys create --name claude-mcp --role analyst`). Never the admin token: it can change and erase things this never needs.
+- `TYPETORCH_MCP_TOKEN`: an API key with the **viewer** role (or **analyst**, which can also turn a pid into a UserId).
+  The user makes it from the game folder with `bun run typetorch apikeys create claude-mcp --role viewer`. Never the
+  admin token: it can change and erase things this never needs.
 
 If the tools are missing or answer 401, tell the user to set these and restart Claude Code. Never ask for the token in
 chat, never print it, never put it in a file.
