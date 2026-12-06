@@ -47,7 +47,7 @@ export TYPETORCH_BACKEND_URL=https://backend.example.com   # no trailing slash
 export TYPETORCH_MCP_TOKEN=ttk_...                          # an API key with the viewer role (read-only)
 ```
 
-The MCP token is an API key with the `viewer` role, never the admin token (`TYPETORCH_ADMIN_TOKEN`). Make one from the
+The MCP token is an API key with the `viewer` role, never an admin key (`TYPETORCH_ADMIN_TOKEN`). Make one from the
 game folder:
 
 ```sh
