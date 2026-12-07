@@ -9,7 +9,7 @@
 		{
 			"name": "typetorch",
 			"source": "./plugins/typetorch",
-			"description": "Migrate a roblox-ts game to TypeTorch, or set up a new one: the typetorch-migrate skill"
+			"description": "Migrate a roblox-ts game to TypeTorch; check the UI players saw and each deploy from the game's backend (MCP)"
 		}
 	]
 }

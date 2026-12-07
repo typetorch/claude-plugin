@@ -1,0 +1,11 @@
+{
+	"mcpServers": {
+		"typetorch-backend": {
+			"type": "http",
+			"url": "${TYPETORCH_BACKEND_URL}/v1/mcp",
+			"headers": {
+				"Authorization": "Bearer ${TYPETORCH_MCP_TOKEN}"
+			}
+		}
+	}
+}
