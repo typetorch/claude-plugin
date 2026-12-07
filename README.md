@@ -47,24 +47,21 @@ export TYPETORCH_BACKEND_URL=https://backend.example.com   # no trailing slash
 export TYPETORCH_MCP_TOKEN=ttk_...                          # an API key with the viewer role (read-only)
 ```
 
-The MCP token is an API key with the `viewer` role, never the admin token (`TYPETORCH_ADMIN_TOKEN`). Make one from the
+The MCP token is an API key with the `viewer` role, never an admin key (`TYPETORCH_ADMIN_TOKEN`). Make one from the
 game folder:
 
 ```sh
 bun run typetorch apikeys create claude-mcp --role viewer
 ```
 
-| Role | Gives the agent |
-|---|---|
-| `viewer` | every MCP tool: the explorer's data, the queries and SQL, read-only |
-| `analyst` | the same, plus turning a pid into a Roblox UserId (`/v1/identity/resolve`); make it with `--role analyst` if the agent should map player ids |
+`viewer` covers every MCP tool, read-only.
 
 The key is shown once: put it straight into your shell's secret store or environment, never in a file in the repo or
-in chat. Revoke it with `typetorch apikeys revoke <id>` (or on the backend's Settings page, Access, Keys). Roles and
+in chat. Revoke it with `typetorch apikeys revoke <id>` (or on the backend's Settings page, API keys). Roles and
 permissions: [Keys, roles and users](https://github.com/typetorch/docs/blob/main/guides/backend-operations.md#keys-roles-and-users).
 
-Without them the server points at `http://127.0.0.1:8787` (`bun run local` in the backend) and shows as failed when
-nothing runs there; the migrate skill doesn't need it. Ask "check the UI on phones" or "check the deploy", or run
+Both must be set, also for a local backend (`bun run local`: `http://127.0.0.1:8787`). Without them the MCP server
+doesn't start; the migrate skill doesn't need it. Ask "check the UI on phones" or "check the deploy", or run
 `/typetorch:typetorch-ui-check` / `/typetorch:typetorch-post-deploy`.
 
 The migrate skill is a copy of `agents/skills/typetorch-migrate/SKILL.md` in [typetorch/docs](https://github.com/typetorch/docs);
