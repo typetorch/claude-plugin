@@ -6,15 +6,16 @@ description: The check after a TypeTorch deploy, from the game's backend: new UI
 # TypeTorch post-deploy check
 
 Uses the backend's MCP tools (server `typetorch-backend`, set up as in the typetorch-ui-check skill:
-`TYPETORCH_BACKEND_URL` and `TYPETORCH_MCP_TOKEN`). Every tool only reads, as the token's role.
+`TYPETORCH_BACKEND_URL` and `TYPETORCH_MCP_TOKEN`). Every tool only reads, with the key's permissions (a key in
+the viewer role; never an admin key).
 
 ## Steps
 
 1. **The report.** `build_report` (the latest deploy; `branch: "prod"` or a `seq` / `art` to pick one). It gives the
    build's recorded sessions, the UI lint against the previous build (`newIssues`, `fixed`), the error kinds first seen
    on the build and the alerts since the deploy, plus a `verdict`.
-2. **New UI problems.** For each new high or medium issue: `render_frame` (`sid`, `t` = `example.at`, `highlight`
-   = the node) and look. Confirm it on a second session when there is one. No extended sessions on the build yet means
+2. **New UI problems.** For each new high or medium issue: `ui_lint` on its `example.sid` to find the issue's node,
+   then `render_frame` (that `sid`, `t` = `example.at`, `highlight` = the node's `i`) and look. Confirm it on a second session when there is one. No extended sessions on the build yet means
    the UI is unchecked: say so, and suggest checking again in an hour (new players are needed).
 3. **New errors.** For the top ones: `error_detail` (template, stack, counts over time). Map the stack to the code.
 4. **Players.** `live_servers` (players, health, TPS, memory on the new build), `alerts` since the deploy (error

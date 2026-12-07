@@ -37,18 +37,31 @@ keys, Roblox or deploys. It ends with a numbered "What you need to do" list.
 ### The backend's MCP server
 
 The plugin adds an MCP server, `typetorch-backend`: the game backend's `POST /v1/mcp` (backend README "Replays for
-agents"). Its tools only read, with the token's role: recorded sessions (`render_frame` and `contact_sheet` return
+agents"). Its tools only read, with the key's permissions: recorded sessions (`render_frame` and `contact_sheet` return
 images of what the player's screen showed, `ui_lint`, `ui_lint_recent`, `ui_lint_diff`, `last_screens`,
 `replay_summary`), deploys (`build_report`, `deploys`), the game (`error_logs`, `live_servers`, `alerts`,
 `experiments`) and the analytics queries (`run_query`). Set two environment variables before starting Claude Code:
 
 ```sh
 export TYPETORCH_BACKEND_URL=https://backend.example.com   # no trailing slash
-export TYPETORCH_MCP_TOKEN=ttm_...                          # best: a viewer's mobile app token (read-only)
+export TYPETORCH_MCP_TOKEN=ttk_...                          # an API key with the viewer role (read-only)
 ```
 
-Without them the server points at `http://127.0.0.1:8787` (`bun run local` in the backend) and shows as failed when
-nothing runs there; the migrate skill doesn't need it. Ask "check the UI on phones" or "check the deploy", or run
+The MCP token is an API key with the `viewer` role, never an admin key (`TYPETORCH_ADMIN_TOKEN`). Make one from the
+game folder:
+
+```sh
+bun run typetorch apikeys create claude-mcp --role viewer
+```
+
+`viewer` covers every MCP tool, read-only.
+
+The key is shown once: put it straight into your shell's secret store or environment, never in a file in the repo or
+in chat. Revoke it with `typetorch apikeys revoke <id>` (or on the backend's Settings page, API keys). Roles and
+permissions: [Keys, roles and users](https://github.com/typetorch/docs/blob/main/guides/backend-operations.md#keys-roles-and-users).
+
+Both must be set, also for a local backend (`bun run local`: `http://127.0.0.1:8787`). Without them the MCP server
+doesn't start; the migrate skill doesn't need it. Ask "check the UI on phones" or "check the deploy", or run
 `/typetorch:typetorch-ui-check` / `/typetorch:typetorch-post-deploy`.
 
 The migrate skill is a copy of `agents/skills/typetorch-migrate/SKILL.md` in [typetorch/docs](https://github.com/typetorch/docs);
