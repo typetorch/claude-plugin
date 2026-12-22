@@ -1,6 +1,6 @@
 {
 	"name": "typetorch",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "TypeTorch for Claude Code: typetorch-migrate migrates a roblox-ts game to TypeTorch; typetorch-ui-check and typetorch-post-deploy read the game's backend (recorded UI frames, the UI lint, deploys, errors) through its MCP server",
 	"author": {
 		"name": "TypeTorch",
